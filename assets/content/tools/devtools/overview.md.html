@@ -1,0 +1,102 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">DevTools Overview</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/tools/devtools/overview.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    </header>
+    <p>Angular DevTools is a browser extension that provides debugging and profiling capabilities for Angular applications.</p>
+
+    <div class="docs-video-container">
+      <a
+        class="docs-video-facade"
+        href="https://www.youtube.com/watch?v=bavWOHZM6zE&autoplay=1"
+        target="_blank"
+        rel="noopener"
+        aria-label="Play video"
+        data-video-src="https://www.youtube.com/embed/bavWOHZM6zE"
+        
+      >
+        <img class="docs-video-thumbnail" src="https://i.ytimg.com/vi/bavWOHZM6zE/maxresdefault.jpg" alt="" loading="lazy" />
+        <span class="docs-video-play-button" aria-hidden="true">
+          <svg viewBox="0 0 68 48" width="68" height="48">
+            <path
+              class="docs-video-play-button-bg"
+              d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"
+            />
+            <path d="M45 24 27 14v20z" fill="#fff" />
+          </svg>
+        </span>
+      </a>
+    </div>
+    <p>Install Angular DevTools from the <a href="https://chrome.google.com/webstore/detail/angular-developer-tools/ienfalfjdbdpebioblfackkekamfmbnh" target="_blank">Chrome Web Store</a> or from <a href="https://addons.mozilla.org/firefox/addon/angular-devtools/" target="_blank">Firefox Addons</a>.</p>
+<p>You can open Chrome or Firefox DevTools on any web page by pressing <kbd>F12</kbd> or <kbd><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></kbd> (Windows or Linux) and <kbd><kbd>Fn</kbd>+<kbd>F12</kbd></kbd> or <kbd><kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd></kbd> (Mac).
+Once browser DevTools is open and Angular DevTools is installed, you can find it under the "Angular" tab.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>HELPFUL:</strong> Chrome's new tab page does not run installed extensions, so the Angular tab will not appear in DevTools. Visit any other page to see it.</p>
+      </div>
+      <img src="assets/images/guide/devtools/devtools.png" alt="An overview of Angular DevTools showing a tree of components for an application.">
+  <h2 id="open-your-application">
+    <a href="#open-your-application" class="docs-anchor" tabindex="-1" aria-label="Link to Open your application">Open your application</a>
+  </h2>
+  <p>When you open the extension, you'll see four additional tabs:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">Tabs</th>
+<th align="left">Details</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><a href="tools/devtools/component">Components</a></td>
+<td align="left">Lets you explore the components and directives in your application and preview or edit their state.</td>
+</tr>
+<tr>
+<td align="left"><a href="tools/devtools/profiler">Profiler</a></td>
+<td align="left">Lets you profile your application and understand what the performance bottleneck is during change detection execution.</td>
+</tr>
+<tr>
+<td align="left"><a href="tools/devtools/injectors">Injector Tree</a></td>
+<td align="left">Lets you visualize the Environment and Element Injector hierarchy</td>
+</tr>
+<tr>
+<td align="left"><a href="tools/devtools/router">Router Tree</a></td>
+<td align="left">Lets you visualize the routing tree of your application.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>A <code>Transfer State</code> tab also appears when the application uses hydration.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>HELPFUL:</strong> For users of Chromium based browsers, you might be interested in the <a href="/best-practices/profiling-with-chrome-devtools">Performance panel integration</a>.</p>
+      </div>
+      <img src="assets/images/guide/devtools/devtools-tabs.png" alt="A screenshot of the top of Angular DevTools illustrating two tabs in the upper-left corner, one labeled 'Components' and another labeled 'Profiler'."><p>In the top-right corner of Angular DevTools you'll find the information button which open a popover.
+The information popover contains among others what version of Angular is running on the page as well as the devtools version.</p>
+
+  <h3 id="angular-application-not-detected">
+    <a href="#angular-application-not-detected" class="docs-anchor" tabindex="-1" aria-label="Link to Angular application not detected">Angular application not detected</a>
+  </h3>
+  <p>If you see an error message "Angular application not detected" when opening Angular DevTools, this means it is not able to communicate with an Angular app on the page.
+The most common reason for this is because the web page you are inspecting does not contain an Angular application.
+Double check that you are inspecting the right web page and that the Angular app is running.</p>
+
+  <h3 id="we-detected-an-application-built-with-production-configuration">
+    <a href="#we-detected-an-application-built-with-production-configuration" class="docs-anchor" tabindex="-1" aria-label="Link to We detected an application built with production configuration">We detected an application built with production configuration</a>
+  </h3>
+  <p>If you see an error message "We detected an application built with production configuration. Angular DevTools only supports development builds.", this means that an Angular application was found on the page, but it was compiled with production optimizations.
+When compiling for production, Angular CLI removes various debug features to minimize the amount of the JavaScript on the page to improve performance. This includes features needed to communicate with DevTools.</p>
+<p>To run DevTools, you need to compile your application with optimizations disabled. <code>ng serve</code> does this by default.
+If you need to debug a deployed application, disable optimizations in your build with the <a href="reference/configs/workspace-config#optimization-configuration"><code>optimization</code> configuration option</a> (<code>{&quot;optimization&quot;: false}</code>).</p>

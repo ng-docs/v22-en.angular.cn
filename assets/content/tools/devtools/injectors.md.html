@@ -1,0 +1,34 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">Inspect your injectors</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/tools/devtools/injectors.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    </header>
+    
+      <div class="docs-alert docs-alert-note">
+        <p><strong>NOTE:</strong> The Injector Tree is available for Angular Applications built with version 17 or higher.</p>
+      </div>
+      
+  <h2 id="view-the-injector-hierarchy-of-your-application">
+    <a href="#view-the-injector-hierarchy-of-your-application" class="docs-anchor" tabindex="-1" aria-label="Link to View the injector hierarchy of your application">View the injector hierarchy of your application</a>
+  </h2>
+  <p>The <strong>Injector Tree</strong> tab lets you explore the structure of the Injectors configured in your application. Here you will see two trees representing the <a href="guide/di/hierarchical-dependency-injection">injector hierarchy</a> of your application. One tree is your environment hierarchy, the other is your element hierarchy.</p>
+<img src="assets/images/guide/devtools/di-injector-tree.png" alt="A screenshot of the 'Profiler' tab displaying the injector tree tab in Angular Devtools visualizing the injector graph for an example application.">
+  <h2 id="visualize-resolution-paths">
+    <a href="#visualize-resolution-paths" class="docs-anchor" tabindex="-1" aria-label="Link to Visualize resolution paths">Visualize resolution paths</a>
+  </h2>
+  <p>When a specific injector is selected, the path that Angular's dependency injection algorithm traverses from that injector to the root is highlighted. For element injectors, this includes highlighting the environment injectors that the dependency injection algorithm jumps to when a dependency cannot be resolved in the element hierarchy.</p>
+<p>See <a href="guide/di/hierarchical-dependency-injection#resolution-rules">resolution rules</a> for more details about how Angular resolves resolution paths.</p>
+<img src="assets/images/guide/devtools/di-injector-tree-selected.png" alt="A screenshot of the 'Profiler' tab displaying how the injector tree visualize highlights resolution paths when an injector is selected.">
+  <h2 id="view-injector-providers">
+    <a href="#view-injector-providers" class="docs-anchor" tabindex="-1" aria-label="Link to View injector providers">View injector providers</a>
+  </h2>
+  <p>Clicking an injector that has configured providers will display those providers in a list on the right of the injector tree view. Here you can view the provided token and it's type. The button on the right of each provider allows you to log the provider in the console.</p>
+<img src="assets/images/guide/devtools/di-injector-tree-providers.png" alt="A screenshot of the 'Profiler' tab displaying how providers are made visible when an injector is selected.">

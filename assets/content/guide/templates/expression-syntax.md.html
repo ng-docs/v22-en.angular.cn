@@ -1,0 +1,424 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">Expression Syntax</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/guide/templates/expression-syntax.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    </header>
+    <p>Angular expressions are based on JavaScript, but differ in some key ways. This guide walks through the similarities and differences between Angular expressions and standard JavaScript.</p>
+
+  <h2 id="value-literals">
+    <a href="#value-literals" class="docs-anchor" tabindex="-1" aria-label="Link to Value literals">Value literals</a>
+  </h2>
+  <p>Angular supports a subset of <a href="https://developer.mozilla.org/en-US/docs/Glossary/Literal" target="_blank">literal values</a> from JavaScript.</p>
+
+  <h3 id="supported-value-literals">
+    <a href="#supported-value-literals" class="docs-anchor" tabindex="-1" aria-label="Link to Supported value literals">Supported value literals</a>
+  </h3>
+  
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th>Literal type</th>
+<th>Example values</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td>String</td>
+<td><code>&#39;Hello&#39;</code>, <code>&quot;World&quot;</code></td>
+</tr>
+<tr>
+<td>Boolean</td>
+<td><code>true</code>, <code>false</code></td>
+</tr>
+<tr>
+<td>Number</td>
+<td><code>123</code>, <code>3.14</code></td>
+</tr>
+<tr>
+<td>Object</td>
+<td><code>{name: &#39;Alice&#39;}</code></td>
+</tr>
+<tr>
+<td>Array</td>
+<td><code>[&#39;Onion&#39;, &#39;Cheese&#39;, &#39;Garlic&#39;]</code></td>
+</tr>
+<tr>
+<td>null</td>
+<td><code>null</code></td>
+</tr>
+<tr>
+<td>RegExp</td>
+<td><code>/\d+/</code></td>
+</tr>
+<tr>
+<td>Template string</td>
+<td><code>`Hello ${name}`</code></td>
+</tr>
+<tr>
+<td>Tagged template string</td>
+<td><code>tag`Hello ${name}`</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="unsupported-value-literals">
+    <a href="#unsupported-value-literals" class="docs-anchor" tabindex="-1" aria-label="Link to Unsupported value literals">Unsupported value literals</a>
+  </h3>
+  
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th>Literal type</th>
+<th>Example values</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td>BigInt</td>
+<td><code>1n</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="globals">
+    <a href="#globals" class="docs-anchor" tabindex="-1" aria-label="Link to Globals">Globals</a>
+  </h2>
+  <p>Angular expressions support the following <a href="https://developer.mozilla.org/en-US/docs/Glossary/Global_object" target="_blank">globals</a>:</p>
+
+  <ul class="docs-list">
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined" target="_blank">undefined</a></li>
+<li><a href="https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#any" target="_blank">$any</a></li>
+
+  </ul>
+  <p>No other JavaScript globals are supported. Common JavaScript globals include <code>Number</code>, <code>Boolean</code>, <code>NaN</code>, <code>Infinity</code>, <code>parseInt</code>, and more.</p>
+
+  <h2 id="local-variables">
+    <a href="#local-variables" class="docs-anchor" tabindex="-1" aria-label="Link to Local variables">Local variables</a>
+  </h2>
+  <p>Angular automatically makes special local variables available for use in expressions in specific contexts. These special variables always start with the dollar sign character (<code>$</code>).</p>
+<p>For example, <code>@for</code> blocks make several local variables corresponding to information about the loop, such as <code>$index</code>.</p>
+
+  <h2 id="what-operators-are-supported">
+    <a href="#what-operators-are-supported" class="docs-anchor" tabindex="-1" aria-label="Link to What operators are supported?">What operators are supported?</a>
+  </h2>
+  
+  <h3 id="supported-operators">
+    <a href="#supported-operators" class="docs-anchor" tabindex="-1" aria-label="Link to Supported operators">Supported operators</a>
+  </h3>
+  <p>Angular supports the following operators from standard JavaScript.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th>Operator</th>
+<th>Example(s)</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td>Add / Concatenate</td>
+<td><code>1 + 2</code></td>
+</tr>
+<tr>
+<td>Subtract</td>
+<td><code>52 - 3</code></td>
+</tr>
+<tr>
+<td>Multiply</td>
+<td><code>41 * 6</code></td>
+</tr>
+<tr>
+<td>Divide</td>
+<td><code>20 / 4</code></td>
+</tr>
+<tr>
+<td>Remainder (Modulo)</td>
+<td><code>17 % 5</code></td>
+</tr>
+<tr>
+<td>Exponentiation</td>
+<td><code>10 ** 3</code></td>
+</tr>
+<tr>
+<td>Parenthesis</td>
+<td><code>9 * (8 + 4)</code></td>
+</tr>
+<tr>
+<td>Conditional (Ternary)</td>
+<td><code>a &gt; b ? true : false</code></td>
+</tr>
+<tr>
+<td>And (Logical)</td>
+<td><code>&amp;&amp;</code></td>
+</tr>
+<tr>
+<td>Or (Logical)</td>
+<td><code>||</code></td>
+</tr>
+<tr>
+<td>Not (Logical)</td>
+<td><code>!</code></td>
+</tr>
+<tr>
+<td>Nullish Coalescing</td>
+<td><code>possiblyNullValue ?? &#39;default&#39;</code></td>
+</tr>
+<tr>
+<td>Comparison Operators</td>
+<td><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>==</code>, <code>===</code>, <code>!==</code>, <code>!=</code></td>
+</tr>
+<tr>
+<td>Unary Negation</td>
+<td><code>-x</code></td>
+</tr>
+<tr>
+<td>Unary Plus</td>
+<td><code>+y</code></td>
+</tr>
+<tr>
+<td>Property Accessor</td>
+<td><code>person[&#39;name&#39;]</code></td>
+</tr>
+<tr>
+<td>typeof</td>
+<td><code>typeof 42</code></td>
+</tr>
+<tr>
+<td>void</td>
+<td><code>void 1</code></td>
+</tr>
+<tr>
+<td>in</td>
+<td><code>&#39;model&#39; in car</code></td>
+</tr>
+<tr>
+<td>instanceof</td>
+<td><code>car instanceof Automobile</code></td>
+</tr>
+<tr>
+<td>Assignment</td>
+<td><code>a = b</code></td>
+</tr>
+<tr>
+<td>Increment</td>
+<td><code>a++</code>, <code>++a</code></td>
+</tr>
+<tr>
+<td>Decrement</td>
+<td><code>a--</code>, <code>--a</code></td>
+</tr>
+<tr>
+<td>Addition Assignment</td>
+<td><code>a += b</code></td>
+</tr>
+<tr>
+<td>Subtraction Assignment</td>
+<td><code>a -= b</code></td>
+</tr>
+<tr>
+<td>Multiplication Assignment</td>
+<td><code>a *= b</code></td>
+</tr>
+<tr>
+<td>Division Assignment</td>
+<td><code>a /= b</code></td>
+</tr>
+<tr>
+<td>Remainder Assignment</td>
+<td><code>a %= b</code></td>
+</tr>
+<tr>
+<td>Exponentiation Assignment</td>
+<td><code>a **= b</code></td>
+</tr>
+<tr>
+<td>Logical AND Assignment</td>
+<td><code>a &amp;&amp;= b</code></td>
+</tr>
+<tr>
+<td>Logical OR Assignment</td>
+<td><code>a ||= b</code></td>
+</tr>
+<tr>
+<td>Nullish Coalescing Assignment</td>
+<td><code>a ??= b</code></td>
+</tr>
+<tr>
+<td>Spread in object literals</td>
+<td><code>{...obj, foo: &#39;bar&#39;}</code></td>
+</tr>
+<tr>
+<td>Spread in array literals</td>
+<td><code>[...arr, 1, 2, 3]</code></td>
+</tr>
+<tr>
+<td>Rest in function calls</td>
+<td><code>fn(...args)</code></td>
+</tr>
+<tr>
+<td>Arrow function</td>
+<td><code>items.filter((i) =&gt; i.active)</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+      <div class="docs-alert docs-alert-note">
+        <p><strong>NOTE:</strong> Assignment and increment/decrement operators are only valid in <a href="#event-listener-statements">event listener statements</a>. Using them in a binding or interpolation is a compile error, unless they are inside an arrow function.</p>
+      </div>
+      <p>Arrow functions must have an expression body. Pipes cannot be used inside an arrow function, but you can pass an arrow function as an argument to a pipe.</p>
+<p>Angular expressions additionally also support the following non-standard operators:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th>Operator</th>
+<th>Example(s)</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td><a href="/guide/templates/pipes">Pipe</a></td>
+<td><code>{{ total | currency }}</code></td>
+</tr>
+<tr>
+<td>Optional chaining*</td>
+<td><code>someObj.someProp?.nestedProp</code></td>
+</tr>
+<tr>
+<td>Non-null assertion (TypeScript)</td>
+<td><code>someObj!.someProp</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="safe-navigation-migration">
+    <a href="#safe-navigation-migration" class="docs-anchor" tabindex="-1" aria-label="Link to Safe navigation migration">Safe navigation migration</a>
+  </h3>
+  <p>Prior to Angular 22, the optional chaining operator (<code>?.</code>) returned <code>null</code> when the left-hand side is <code>null</code> or <code>undefined</code>, whereas standard JavaScript's <code>?.</code> returns <code>undefined</code>.
+Since Angular 22, the optional chaining operator behavior in Angular expressions is aligned with the standard JavaScript behavior.</p>
+<p>During the migration to v22, the <code>ng update</code> schematics adds a <code>$safeNavigationMigration</code> function to existing expressions to preserve the previous behavior.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{{ $safeNavigationMigration(foo?.bar) }}</span></span></code></pre>
+  </div><p><code>$safeNavigationMigration</code> is a <strong>temporary migration aid only</strong>. It instructs the compiler to compile the wrapped safe-navigation expression using the legacy null-returning semantics rather than the standard JavaScript <code>?.</code> semantics. It is not a real function and cannot be called from TypeScript.</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p><strong>NOTE:</strong> Prefer migrating expressions to no longer rely on <code>null</code> vs <code>undefined</code> distinctions so that <code>$safeNavigationMigration</code> can be removed. This function may be removed in a future version of Angular.</p>
+      </div>
+      
+  <h3 id="unsupported-operators">
+    <a href="#unsupported-operators" class="docs-anchor" tabindex="-1" aria-label="Link to Unsupported operators">Unsupported operators</a>
+  </h3>
+  
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th>Operator</th>
+<th>Example(s)</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td>All bitwise operators</td>
+<td><code>&amp;</code>, <code>&amp;=</code>, <code>~</code>, <code>|=</code>, <code>^=</code>, etc.</td>
+</tr>
+<tr>
+<td>Object destructuring</td>
+<td><code>const { name } = person</code></td>
+</tr>
+<tr>
+<td>Array destructuring</td>
+<td><code>const [firstItem] = items</code></td>
+</tr>
+<tr>
+<td>Comma operator</td>
+<td><code>x = (x++, x)</code></td>
+</tr>
+<tr>
+<td>new</td>
+<td><code>new Car()</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="lexical-context-for-expressions">
+    <a href="#lexical-context-for-expressions" class="docs-anchor" tabindex="-1" aria-label="Link to Lexical context for expressions">Lexical context for expressions</a>
+  </h2>
+  <p>Angular expressions are evaluated within the context of the component class as well as any relevant <a href="/guide/templates/variables">template variables</a>, locals, and globals.</p>
+<p>When referring to component class members, <code>this</code> is always implied. However, if a template declares a <a href="guide/templates/variables">template variables</a> with the same name as a member, the variable shadows that member. You can unambiguously reference such a class member by explicitly using <code>this.</code>. This can be useful when creating an <code>@let</code> declaration that shadows a class member, e.g. for signal narrowing purposes.</p>
+
+  <h2 id="declarations">
+    <a href="#declarations" class="docs-anchor" tabindex="-1" aria-label="Link to Declarations">Declarations</a>
+  </h2>
+  <p>Generally speaking, declarations are not supported in Angular expressions. This includes, but is not limited to:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th>Declarations</th>
+<th>Example(s)</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td>Variables</td>
+<td><code>let label = &#39;abc&#39;</code>, <code>const item = &#39;apple&#39;</code></td>
+</tr>
+<tr>
+<td>Functions</td>
+<td><code>function myCustomFunction() { }</code></td>
+</tr>
+<tr>
+<td>Arrow functions with block bodies</td>
+<td><code>() =&gt; { }</code></td>
+</tr>
+<tr>
+<td>Classes</td>
+<td><code>class Rectangle { }</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="event-listener-statements">
+    <a href="#event-listener-statements" class="docs-anchor" tabindex="-1" aria-label="Link to Event listener statements">Event listener statements</a>
+  </h2>
+  <p>Event handlers are <strong>statements</strong> rather than expressions. While they support all of the same syntax as Angular expressions, there are two key differences:</p>
+
+    <ol class="docs-ordered-list">
+      <li>Statements <strong>do support</strong> assignment operators (but not destructuring assignments)</li>
+<li>Statements <strong>do not support</strong> pipes</li>
+
+    </ol>
+    

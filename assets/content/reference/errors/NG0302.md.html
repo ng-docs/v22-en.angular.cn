@@ -1,0 +1,58 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">Pipe Not Found</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/reference/errors/NG0302.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    </header>
+    
+    <div class="docs-video-container">
+      <a
+        class="docs-video-facade"
+        href="https://www.youtube.com/watch?v=maI2u6Sxk9M&autoplay=1"
+        target="_blank"
+        rel="noopener"
+        aria-label="Play video"
+        data-video-src="https://www.youtube.com/embed/maI2u6Sxk9M"
+        
+      >
+        <img class="docs-video-thumbnail" src="https://i.ytimg.com/vi/maI2u6Sxk9M/maxresdefault.jpg" alt="" loading="lazy" />
+        <span class="docs-video-play-button" aria-hidden="true">
+          <svg viewBox="0 0 68 48" width="68" height="48">
+            <path
+              class="docs-video-play-button-bg"
+              d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"
+            />
+            <path d="M45 24 27 14v20z" fill="#fff" />
+          </svg>
+        </span>
+      </a>
+    </div>
+    <p>Angular can't find a pipe with this name.</p>
+<p>The <a href="guide/templates/pipes">pipe</a> referenced in the template has not been named or declared properly.</p>
+<p>To use the pipe:</p>
+
+  <ul class="docs-list">
+    <li>Ensure the name used in a template matches the name defined in the pipe decorator.</li>
+<li>Add the pipe to your component's <code>imports</code> array or, if the pipe sets <code>standalone: false</code>, add the <a href="/api/core/NgModule"><code>NgModule</code></a> to which the pipe belongs.</li>
+
+  </ul>
+  
+  <h2 id="debugging-the-error">
+    <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">Debugging the error</a>
+  </h2>
+  <p>Use the pipe name to trace where the pipe is declared and used.</p>
+<p>To resolve this error:</p>
+
+  <ul class="docs-list">
+    <li>If the pipe is local to the <a href="/api/core/NgModule"><code>NgModule</code></a>, give it a unique name in the pipe's decorator and declared it in the <a href="/api/core/NgModule"><code>NgModule</code></a>.</li>
+<li>If the pipe is standalone or is declared in another <a href="/api/core/NgModule"><code>NgModule</code></a>, add it to the <code>imports</code> field of the standalone component or the current <a href="/api/core/NgModule"><code>NgModule</code></a>.</li>
+
+  </ul>
+  <p>If you recently added an import or declaration, you may need to restart your server to see these changes.</p>
